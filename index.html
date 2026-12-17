@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ImpulseLog: ADHD Impulse Spending & Savings App</title>
-    <meta name="description" content="Pause impulse purchases before checkout. ImpulseLog helps you track almost-buys, use shopping wait timers, and turn intentional decisions into visible progress.">
+    <meta name="description" content="Pause impulse purchases before checkout. ImpulseLog helps you track almost-buys, use shopping wait timers, and turn intentional decisions into visible progress—without linking your bank.">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:title" content="ImpulseLog | Urge to buy? Pause first.">
@@ -42,7 +42,7 @@
     <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-700.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=20261217.1">
 
     <!-- Google Analytics 4 -->
     <script defer src="/assets/js/analytics.js"></script>
@@ -72,7 +72,7 @@
                 "name": "Free Plan",
                 "price": "0",
                 "priceCurrency": "USD",
-                "description": "Saved, bought, and pending decision logging; Impulse Rescue; wait timers; shopping lists and sessions; goals; milestones; streaks; XP; daily challenges; 7-day and 4-week Insights; 14-day mood history; one personalized Coach sample after 3 completed decisions; offline-friendly logging; and CSV/JSON export"
+                "description": "Saved, bought, and pending decision logging; Impulse Rescue; wait timers; shopping lists and sessions; goals; milestones; streaks; XP; daily challenges; 7-day and 4-week Insights; 14-day mood history; one personalized Coach sample after 3 completed decisions; offline-friendly logging; and CSV/JSON data export"
               },
               {
                 "@type": "Offer",
@@ -104,7 +104,7 @@
             "Analytics and insights over time",
             "Daily ritual check-ins",
             "Works offline",
-            "Export your data",
+            "CSV/JSON data export",
             "Achievements, streaks, and daily challenges",
             "One personalized Coach sample review for free",
             "Fresh weekly Coach reviews with Premium",
@@ -189,6 +189,14 @@
           "mainEntity": [
             {
               "@type": "Question",
+              "name": "Do I have to connect my bank account?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. ImpulseLog never connects to your bank and does not store payment card details. You record resisted purchases, wait timers, and intentional buys manually or through the iOS Share Sheet in a few seconds."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "Is this just another budget app?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -197,7 +205,7 @@
             },
             {
               "@type": "Question",
-              "name": "How does the mood tracking work?",
+              "name": "How does mood tracking work?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "You can log mood, notes, place context, and purchase decisions. Free includes 14 days of mood history and one personalized Coach sample after 3 completed decisions. Premium adds up to one year of mood history, fresh weekly Coach reviews, longer-term comparisons, and deeper context patterns."
@@ -218,14 +226,6 @@
                 "@type": "Answer",
                 "text": "We use encrypted connections, Firebase-managed infrastructure, and privacy-focused handling practices. We do not sell your data, and you can export or delete your data from the app."
               }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I use this with my partner?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Each person needs their own account to track their own impulses, goals, streaks, and insights. Many people still use ImpulseLog alongside a partner by comparing progress outside the app."
-              }
             }
           ]
         },
@@ -236,567 +236,695 @@
           "step": [
             {
               "@type": "HowToStep",
-              "name": "Catch the Urge",
-              "text": "When you feel the urge to make an impulse purchase, open ImpulseLog instead of the shopping app."
+              "name": "Save the almost-buy",
+              "text": "When a purchase starts feeling urgent, open ImpulseLog or share the product link to it from your browser before checkout."
             },
             {
               "@type": "HowToStep",
-              "name": "Log, Pause, or Plan",
-              "text": "Log the item, put it on a wait timer, or make a shopping list, with optional notes, mood, category, and place context."
+              "name": "Give yourself a moment",
+              "text": "Use Help me decide for a calm 4-4-6 reset, or set a wait timer and come back when the rush has faded."
             },
             {
               "@type": "HowToStep",
-              "name": "Learn the Pattern",
-              "text": "Review the decision later and notice which moods, categories, and places make waiting harder or easier."
+              "name": "Record your choice",
+              "text": "Log whether you skipped it or bought it, see the money you chose not to spend, and check in later on how the choice felt."
             }
           ]
         }
       ]
     }
     </script>
-    <link rel="stylesheet" href="/assets/css/clay-brand.css?v=20261008.2">
 </head>
 <body class="clay-home" itemscope itemtype="https://schema.org/WebPage">
     <a class="skip-link" href="#main-content">Skip to content</a>
+
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
         <div class="container">
             <div class="nav-wrapper">
-                <div class="logo">
-                    <span class="logo-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#8B5CF6"/>
-                                    <stop offset="100%" stop-color="#3B82F6"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M12 2C13.1 2 14 2.9 14 4V5H16C17.1 5 18 5.9 18 7V19C18 20.1 17.1 21 16 21H8C6.9 21 6 20.1 6 19V7C6 5.9 6.9 5 8 5H10V4C10 2.9 10.9 2 12 2ZM12 4V5H12V4ZM8 7V19H16V7H8ZM9 9H15V11H9V9ZM9 12H15V14H9V12Z" fill="url(#logoGradient)"/>
-                            <circle cx="12" cy="16" r="1.5" fill="#F59E0B"/>
-                        </svg>
-                    </span>
+                <a class="logo" href="#top-hero">
+                    <img class="logo-icon" src="/assets/images/impulselog-app-icon.png" alt="" width="42" height="42">
                     <span class="logo-text">ImpulseLog</span>
-                </div>
+                </a>
+
                 <div class="nav-links">
-                    <a href="#features">Features</a>
                     <a href="#how-it-works">How It Works</a>
+                    <a href="#screens">App Screens</a>
+                    <a href="#privacy">Privacy</a>
                     <a href="#pricing">Pricing</a>
                     <a href="#faq">FAQ</a>
                     <a href="#guides">Guides</a>
-                    <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-small" style="color: white;">Download</a>
-                </div>
-                <button class="mobile-menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#guides">Guides</a>
-        <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary" style="color: white;">Download App</a>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero" role="banner" aria-label="Main hero section" itemscope itemtype="https://schema.org/WPHeader">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title" itemprop="headline"><span>Urge to buy?</span><span class="pause-line">Pause first.</span></h1>
-                    <p class="hero-subtitle" itemprop="description">An ADHD-friendly iPhone app for the moment before checkout. Save the almost-buy, take a pause, and choose what feels right.</p>
-                    <div class="hero-cta">
-                        <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-large" style="color: white;">
-                            <svg class="apple-icon" viewBox="0 0 24 24" fill="white">
-                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                            </svg>
-                            Download on App Store
-                        </a>
-                        <button class="btn btn-secondary btn-large" data-scroll-target="how-it-works">
-                            See How It Works
-                        </button>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <span class="stat-value">Free</span>
-                            <span class="stat-label">Pause and log for free</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">iPhone</span>
-                            <span class="stat-label">Designed for iPhone</span>
-                        </div>
-                    </div>
-
-                    <!-- Launch badges -->
-
-                </div>
-                <div class="hero-image"><img class="clay-hero-art" src="/assets/images/clay-2026/pause.webp" alt="Soft purple clay pause bars beside a mint shopping bag and a yellow ball" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Value Props Section -->
-    <main role="main" id="main-content">
-    <!-- How It Works Section -->
-    <section class="how-it-works" id="how-it-works" aria-label="How to use ImpulseLog" itemscope itemtype="https://schema.org/HowTo">
-        <div class="container">
-            <h2 class="section-title">A little space before checkout</h2>
-            <p class="section-subtitle">Saw something you want? Start here. No daily catch-up required.</p>
-
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Save the almost-buy</h3>
-                    <p>When a purchase starts feeling urgent, open ImpulseLog or share the product link to it before checkout.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Give yourself a moment</h3>
-                    <p>Use Help me decide for a short reset, or choose a wait timer and come back when you are ready.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Record your choice</h3>
-                    <p>Bought it or skipped it? Log either outcome. See the money you chose not to spend, then check in later about how the choice felt.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <section class="value-props" id="features" aria-label="Key features" itemscope itemtype="https://schema.org/ItemList">
-        <div class="container feature-stage">
-<img class="feature-stage-art" src="/assets/images/clay-2026/goals.webp" alt="Lavender clay steps with a violet path leading to a small yellow goal flag" width="1200" height="1200" loading="lazy" decoding="async">
-<div class="feature-stage-copy">
-            <h2 class="section-title" itemprop="name">Tools for your next shopping moment</h2>
-            <p class="section-subtitle">Start with a pause. Add structure when it helps.</p>
-
-            <div class="value-grid">
-                <div class="value-card">
-
-                    <h3>Make small wins visible</h3>
-                    <p>XP, levels, streaks, and achievements make the save feel concrete instead of invisible.</p>
-                </div>
-                <div class="value-card">
-
-                    <h3>Quick Logging</h3>
-                    <p>Log what you almost bought in seconds, or use Share to Pause from another app. Add notes, mood, category, and place context only when useful.</p>
-                </div>
-                <div class="value-card">
-
-                    <h3>Reusable Shopping Lists</h3>
-                    <p>Bring a short list into the store, reuse past lists, and keep off-list decisions visible.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <section class="coach-story" id="coach" aria-labelledby="coach-title">
-        <div class="container coach-story-layout">
-            <div>
-
-                <h2 id="coach-title">One useful next step.<br>Then see how it went.</h2>
-                <p>Your Coach review turns recorded decisions into something you can try the next time an urge shows up.</p>
-                <a href="#pricing" class="btn btn-secondary">Compare Free and Premium</a>
-            </div>
-            <ol class="coach-journey">
-                <li><h3>Try a review free</h3><p>After 3 completed decisions, open Coach for one personalized sample. Bought and skipped purchases both count.</p></li>
-                <li><h3>Choose one next step</h3><p>Pick something from your review to try. An optional reminder can help you come back.</p></li>
-                <li><h3>Tell Coach how it went</h3><p>Check in after trying it. Premium adds a fresh review each week and saved review history to revisit.</p></li>
-            </ol>
-        </div>
-    </section>
-
-    <section class="cluster-preview" id="guides" aria-label="Practical shopping guides">
-        <div class="container">
-            <h2 class="section-title">Start with a familiar situation</h2>
-            <p class="section-subtitle">Choose a practical guide for the moment you are in.</p>
-
-            <div class="cluster-preview-grid">
-                <article class="cluster-preview-card">
-<img class="guide-art" src="/assets/images/clay-2026/timer.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
-
-                    <h3>A late-night almost-buy</h3>
-                    <p>For the moment you are about to buy and want a better next step than checkout.</p>
-                    <div class="cluster-preview-footer">
-                        <a href="/impulse-spending-app/" class="btn btn-primary" style="color: white;" aria-label="Learn more about the impulse spending app">Learn more</a>
-                    </div>
-                </article>
-
-                <article class="cluster-preview-card">
-<img class="guide-art" src="/assets/images/clay-2026/adhd.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
-
-                    <h3>A shopping trip with a plan</h3>
-                    <p>For people who need momentum, reminders, and visual progress more than spreadsheet discipline.</p>
-                    <div class="cluster-preview-footer">
-                        <a href="/adhd-spending-tracker/" class="btn btn-primary" style="color: white;" aria-label="Learn more about the ADHD spending tracker">Learn more</a>
-                    </div>
-                </article>
-
-                <article class="cluster-preview-card">
-<img class="guide-art" src="/assets/images/clay-2026/pause.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
-
-                    <h3>A sale that feels urgent</h3>
-                    <p>For purchases that need a little space before they become transactions.</p>
-                    <div class="cluster-preview-footer">
-                        <a href="/shopping-wait-timer/" class="btn btn-primary" style="color: white;" aria-label="Learn more about the shopping wait timer">Learn more</a>
-                    </div>
-                </article>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- App Screenshots Showcase -->
-    <section class="screenshots-showcase">
-        <div class="container">
-            <h2 class="section-title">See ImpulseLog in Action</h2>
-            <p class="section-subtitle">Real screens from the iPhone app, shown with demonstration data</p>
-
-            <div class="screenshots-carousel">
-                <div class="screenshot-container">
-                    <div class="screenshot-wrapper active" data-screen="1">
-                        <div class="iphone-frame">
-                            <img src="assets/images/dashboard.webp" alt="ImpulseLog dashboard showing money kept, recent wins, XP, and daily challenges" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Dashboard & Momentum</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="2">
-                        <div class="iphone-frame">
-                            <img src="assets/images/quick-log.webp" alt="Quick Log screen for recording money saved after skipping a purchase" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Quickly Log a Win</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="3">
-                        <div class="iphone-frame">
-                            <img src="assets/images/impulse-rescue.webp" alt="Impulse Rescue breathing reset for making space before a purchase decision" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Impulse Rescue</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="4">
-                        <div class="iphone-frame">
-                            <img src="assets/images/shopping-session.webp" alt="Shopping Session screen for planning a list before entering a store" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Plan a Shopping Session</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="5">
-                        <div class="iphone-frame">
-                            <img src="assets/images/mood-wheel.webp" alt="Interactive feeling wheel for choosing a specific mood" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Choose a Specific Feeling</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="6">
-                        <div class="iphone-frame">
-                            <img src="assets/images/mood-insights.webp" alt="Mood Patterns screen showing recent emotional check-ins and practical guidance" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Mood Check-ins &amp; Guidance</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="7">
-                        <div class="iphone-frame">
-                            <img src="assets/images/savings-goals.webp" alt="Savings Goals screen showing allocated savings and goal progress" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Savings Goals</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="8">
-                        <div class="iphone-frame">
-                            <img src="assets/images/decision-log.webp" alt="Decision Log showing saved purchases, categories, places, and goal allocations" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Review Your Decisions</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="9">
-                        <div class="iphone-frame">
-                            <img src="assets/images/purchase-log.webp" alt="Purchase Log screen for recording an expense and scheduling a reflection" width="660" height="1434" loading="lazy" decoding="async">
-                            <div class="screen-label">Log Purchases Honestly</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="10">
-                        <div class="iphone-frame">
-                            <img src="assets/images/insights-all-time-2026-09-17.webp" alt="Premium Insights with All time selected and a savings chart showing demonstration records" width="660" height="1435" loading="lazy" decoding="async">
-                            <div class="screen-label">Premium: Your Whole History</div>
-                        </div>
-                    </div>
-
-                    <div class="screenshot-wrapper" data-screen="11">
-                        <div class="iphone-frame">
-                            <img src="assets/images/coach-review-2026-09-17.webp" alt="A genuine Premium Coach review that builds on a previous next step and saved check-in" width="660" height="1435" loading="lazy" decoding="async">
-                            <div class="screen-label">Premium: Your Weekly Coach Review</div>
-                        </div>
-                    </div>
+                    <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-small" data-app-cta="navbar">
+                        <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                        Download Free
+                    </a>
                 </div>
 
-                <div class="screenshot-nav">
-                    <button class="nav-dot active" data-screen="1" aria-label="View dashboard screen"></button>
-                    <button class="nav-dot" data-screen="2" aria-label="View quick log screen"></button>
-                    <button class="nav-dot" data-screen="3" aria-label="View impulse rescue screen"></button>
-                    <button class="nav-dot" data-screen="4" aria-label="View shopping session screen"></button>
-                    <button class="nav-dot" data-screen="5" aria-label="View feeling wheel screen"></button>
-                    <button class="nav-dot" data-screen="6" aria-label="View mood patterns screen"></button>
-                    <button class="nav-dot" data-screen="7" aria-label="View savings goals screen"></button>
-                    <button class="nav-dot" data-screen="8" aria-label="View decision log screen"></button>
-                    <button class="nav-dot" data-screen="9" aria-label="View purchase log screen"></button>
-                    <button class="nav-dot" data-screen="10" aria-label="View analytics screen"></button>
-                    <button class="nav-dot" data-screen="11" aria-label="View weekly Coach review screen"></button>
-                    <button class="carousel-playback" type="button" aria-label="Play automatic screenshot rotation">
-                        <span class="carousel-playback-icon" aria-hidden="true">▶</span>
-                        <span class="carousel-playback-label">Play</span>
+                <div class="nav-mobile-actions">
+                    <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-small nav-mobile-cta" data-app-cta="mobile_navbar">
+                        <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                        Get Free
+                    </a>
+                    <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
                     </button>
                 </div>
             </div>
         </div>
-    </section>
+    </nav>
 
-    <!-- Interactive Calculator -->
-    <section class="calculator-section">
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#screens">App Screens</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#guides">Guides</a>
+        <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary" data-app-cta="mobile_menu">
+            <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            Download Free on App Store
+        </a>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero" id="top-hero" role="banner" aria-label="Main hero section" itemscope itemtype="https://schema.org/WPHeader">
         <div class="container">
-            <details class="optional-calculator">
-                <summary>What could your almost-buys add up to?</summary>
-            <div class="calculator-card">
-                <h2>See Your Potential Savings</h2>
-                <p>See the value of the almost-buys you could track over time. This is an illustration, not a savings guarantee.</p>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title" itemprop="headline"><span>Urge to buy?</span> <span class="pause-line">Pause first.</span></h1>
+                    <p class="hero-subtitle" itemprop="description">An ADHD-friendly iPhone app for the ten seconds before checkout. Save the almost-buy, take a breath, and decide without shame.</p>
 
-                <div class="calculator">
-                    <div class="calc-inputs">
-                        <div class="input-group">
-                            <label for="impulses-per-week">Impulses per week</label>
-                            <input type="number" id="impulses-per-week" value="3" min="1" max="50">
+                    <div class="hero-cta">
+                        <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-large" data-app-cta="hero">
+                            <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                            </svg>
+                            Download Free on App Store
+                        </a>
+                        <button type="button" class="btn btn-secondary btn-large" data-scroll-target="how-it-works">
+                            See How It Works
+                        </button>
+                    </div>
+
+                    <div class="hero-qr-strip">
+                        <div class="hero-qr-box">
+                            <img src="/assets/icons/app-store-qr.svg" alt="QR code to download ImpulseLog on the iPhone App Store" width="68" height="68">
                         </div>
-                        <div class="input-group">
-                            <label for="average-amount">Average amount</label>
-                            <div class="input-with-prefix">
-                                <span>$</span>
-                                <input type="number" id="average-amount" value="25" min="1" max="1000">
+                        <div class="hero-qr-copy">
+                            <strong>On desktop? Scan with your iPhone</strong>
+                            <span>Free core tools · Designed for iPhone (iOS 17+)</span>
+                        </div>
+                    </div>
+
+                    <ul class="hero-trust-strip" aria-label="Key privacy and access highlights">
+                        <li class="hero-trust-item">
+                            <svg class="hero-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/>
+                                <path d="M9.2 12.2l1.9 1.9 3.9-4"/>
+                            </svg>
+                            <div>
+                                <strong>No bank login</strong>
+                                <span>Never connects to accounts</span>
+                            </div>
+                        </li>
+                        <li class="hero-trust-item">
+                            <svg class="hero-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M9 12.2l2 2 4.2-4.4"/>
+                            </svg>
+                            <div>
+                                <strong>Free to start</strong>
+                                <span>No credit card required</span>
+                            </div>
+                        </li>
+                        <li class="hero-trust-item">
+                            <svg class="hero-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5" y="11" width="14" height="10" rx="2.5"/>
+                                <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                            </svg>
+                            <div>
+                                <strong>Zero ads</strong>
+                                <span>Export or delete anytime</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-stage">
+                        <img class="hero-clay-companion" src="/assets/images/clay-2026/pause.webp" alt="" width="1200" height="1200" fetchpriority="high" decoding="async">
+                        <div class="hero-device">
+                            <img src="/assets/images/dashboard.webp" alt="ImpulseLog iPhone dashboard showing $98.00 kept in the last 7 days, with buttons for I didn't buy it, Help me decide, and I bought it" width="660" height="1434" fetchpriority="high" decoding="async">
+                        </div>
+                    </div>
+                    <p class="hero-demo-caption">Real iPhone app screen shown with demonstration data</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- How It Works -->
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-title" itemscope itemtype="https://schema.org/HowTo">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="how-title">A little space before checkout</h2>
+                    <p class="section-subtitle">Saw something you want? Start here. No daily catch-up required.</p>
+                </div>
+
+                <ol class="steps-grid">
+                    <li class="step">
+                        <span class="step-number" aria-hidden="true">1</span>
+                        <h3>Save the almost-buy</h3>
+                        <p>When a purchase starts feeling urgent, open ImpulseLog or share the product link to it from your browser before checkout.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-number" aria-hidden="true">2</span>
+                        <h3>Give yourself a moment</h3>
+                        <p>Use Help me decide for a calm 4-4-6 reset, or set a wait timer and come back when the rush has faded.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-number" aria-hidden="true">3</span>
+                        <h3>Record your choice</h3>
+                        <p>Bought it or skipped it? Log either outcome honestly. See the money you chose not to spend, then check in later on how it felt.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Real App Screens Explorer -->
+        <section class="screens-section" id="screens" aria-labelledby="screens-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="screens-title">See ImpulseLog in Action</h2>
+                    <p class="section-subtitle">Real screens from the iPhone app, shown with demonstration data. Explore every part of the workflow before you download.</p>
+                </div>
+
+                <div class="screenshots-carousel screens-explorer">
+                    <div class="screens-phone-col">
+                        <div class="showcase-device">
+                            <div class="screenshot-container" aria-label="iPhone app screenshot preview">
+                                <div class="screenshot-wrapper active" data-screen="1">
+                                    <img src="/assets/images/dashboard.webp" alt="ImpulseLog dashboard showing money kept, recent wins, XP, and daily challenges" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="2">
+                                    <img src="/assets/images/quick-log.webp" alt="Quick Log screen for recording money saved after skipping a purchase" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="3">
+                                    <img src="/assets/images/impulse-rescue.webp" alt="Impulse Rescue 4-4-6 breathing reset for making space before a purchase decision" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="4">
+                                    <img src="/assets/images/shopping-session.webp" alt="Shopping Session screen for planning a list before entering a store" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="5">
+                                    <img src="/assets/images/mood-wheel.webp" alt="Interactive feeling wheel for choosing a specific mood" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="6">
+                                    <img src="/assets/images/mood-insights.webp" alt="Mood Patterns screen showing recent emotional check-ins and practical guidance" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="7">
+                                    <img src="/assets/images/savings-goals.webp" alt="Savings Goals screen showing allocated savings and goal progress" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="8">
+                                    <img src="/assets/images/decision-log.webp" alt="Decision Log showing saved purchases, categories, places, and goal allocations" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="9">
+                                    <img src="/assets/images/purchase-log.webp" alt="Purchase Log screen for recording an expense and scheduling a reflection" width="660" height="1434" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="10">
+                                    <img src="/assets/images/insights-all-time-2026-09-17.webp" alt="Premium Insights with All time selected and a savings chart showing demonstration records" width="660" height="1435" loading="lazy" decoding="async">
+                                </div>
+                                <div class="screenshot-wrapper" data-screen="11">
+                                    <img src="/assets/images/coach-review-2026-09-17.webp" alt="Premium Coach review building on a previous next step and saved check-in" width="660" height="1435" loading="lazy" decoding="async">
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="calc-results">
-                        <div class="result-item">
-                            <span class="result-label">Monthly almost-buy value</span>
-                            <span class="result-value" id="monthly-savings">$300</span>
+                    <div class="screens-details-col">
+                        <div class="screen-counter-row">
+                            <span class="screen-counter" id="screen-counter" aria-live="polite">Screen 1 of 11</span>
+                            <span class="screen-tier-pill" id="screen-tier">Free</span>
                         </div>
-                        <div class="result-item highlight">
-                            <span class="result-label">Yearly almost-buy value</span>
-                            <span class="result-value" id="yearly-savings">$3,600</span>
+
+                        <h3 class="screen-active-title" id="screen-title">Dashboard &amp; Momentum</h3>
+                        <p class="screen-active-desc" id="screen-desc">See the money you chose not to spend this week, tap "I didn't buy it" in one second, or hit "Help me decide" before checking out.</p>
+
+                        <div class="screen-controls">
+                            <button type="button" class="screen-control-btn" id="screen-prev" aria-label="Previous screen">← Previous</button>
+                            <button type="button" class="screen-control-btn" id="screen-next" aria-label="Next screen">Next →</button>
+                            <button class="carousel-playback" type="button" aria-label="Resume automatic screenshot rotation">
+                                <span class="carousel-playback-icon" aria-hidden="true">▶</span>
+                                <span class="carousel-playback-label">Play</span>
+                            </button>
+                        </div>
+
+                        <div class="screen-selector-list" role="group" aria-label="Choose an app screen">
+                            <button type="button" class="nav-dot active" data-screen="1" aria-label="View dashboard screen" aria-pressed="true">Dashboard</button>
+                            <button type="button" class="nav-dot" data-screen="2" aria-label="View quick log screen" aria-pressed="false">Quick Log</button>
+                            <button type="button" class="nav-dot" data-screen="3" aria-label="View impulse rescue screen" aria-pressed="false">Impulse Rescue</button>
+                            <button type="button" class="nav-dot" data-screen="4" aria-label="View shopping session screen" aria-pressed="false">Shopping Session</button>
+                            <button type="button" class="nav-dot" data-screen="5" aria-label="View feeling wheel screen" aria-pressed="false">Feeling Wheel</button>
+                            <button type="button" class="nav-dot" data-screen="6" aria-label="View mood patterns screen" aria-pressed="false">Mood Patterns</button>
+                            <button type="button" class="nav-dot" data-screen="7" aria-label="View savings goals screen" aria-pressed="false">Savings Goals</button>
+                            <button type="button" class="nav-dot" data-screen="8" aria-label="View decision log screen" aria-pressed="false">Decision Log</button>
+                            <button type="button" class="nav-dot" data-screen="9" aria-label="View purchase log screen" aria-pressed="false">Purchase Log</button>
+                            <button type="button" class="nav-dot" data-screen="10" aria-label="View analytics screen" aria-pressed="false">All-Time Insights</button>
+                            <button type="button" class="nav-dot" data-screen="11" aria-label="View weekly Coach review screen" aria-pressed="false">Weekly Coach</button>
                         </div>
                     </div>
-
-                    <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-large" style="color: white;">Start Tracking Almost-Buys</a>
                 </div>
             </div>
-            </details>
-        </div>
-    </section>
+        </section>
 
-    <!-- Features Comparison -->
-    <section class="pricing" id="pricing" aria-label="Pricing plans" itemscope itemtype="https://schema.org/OfferCatalog">
-        <div class="container">
-            <h2 class="section-title">Choose Your Plan</h2>
-            <p class="section-subtitle">Start free, upgrade for optional Premium insights</p>
+        <!-- Features -->
+        <section class="features-section" id="features" aria-labelledby="features-title" itemscope itemtype="https://schema.org/ItemList">
+            <div class="container">
+                <div class="feature-stage">
+                    <img class="feature-stage-art" src="/assets/images/clay-2026/goals.webp" alt="Lavender clay steps with a violet path leading to a small yellow goal flag" width="1200" height="1200" loading="lazy" decoding="async">
 
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <h3>Free</h3>
-                    <div class="price">
-                        <span class="amount">$0</span>
-                        <span class="period">core tools</span>
-                    </div>
-                    <ul class="features-list">
-                        <li>✓ Saved, bought, and pending decision logging</li>
-                        <li>✓ Impulse Rescue, wait timers, lists, and shopping sessions</li>
-                        <li>✓ Goals, milestones, streaks, XP, and daily challenges</li>
-                        <li>✓ 7-day and 4-week Insights plus 14-day mood history</li>
-                        <li>✓ One personalized Coach sample after 3 completed decisions</li>
-                        <li>✓ CSV/JSON export and offline-friendly logging</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-secondary" data-app-cta="free">Start free</a>
-                </div>
+                    <div>
+                        <h2 class="section-title" id="features-title" itemprop="name">Tools for your next shopping moment</h2>
+                        <p class="section-subtitle">Start with a pause. Add structure only when it helps.</p>
 
-                <div class="pricing-card featured">
-                    <h3>Premium</h3>
-                    <p>The same Premium features with either plan.</p>
-                    <div class="price"><span class="amount">$4.99</span> <span class="period">per month</span></div>
-                    <p>or</p>
-                    <div class="price">
-                        <span class="amount">$29.99</span>
-                        <span class="period">per year</span>
+                        <div class="feature-rows">
+                            <div class="feature-row">
+                                <h3>Make small wins visible</h3>
+                                <p>XP, levels, streaks, milestones, and optional savings goals turn resisted purchases into concrete momentum instead of invisible restraint.</p>
+                            </div>
+                            <div class="feature-row">
+                                <h3>Log in seconds, even offline</h3>
+                                <p>Capture the amount right away or use Share to Pause from another app and Home Screen widgets. Add notes, mood, category, or place only when useful.</p>
+                            </div>
+                            <div class="feature-row">
+                                <h3>Reusable shopping lists</h3>
+                                <p>Bring a short list into the store, reuse past lists, and keep off-list urges visible without maintaining a full spreadsheet budget.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="savings-badge">
-                        Save 50% with annual billing compared with twelve monthly payments
-                    </div>
-                    <ul class="features-list">
-                        <li>✓ Everything in Free</li>
-                        <li>✓ Fresh weekly Coach reviews</li>
-                        <li>✓ Saved review and check-in history</li>
-                        <li>✓ Deeper Coach pattern reviews</li>
-                        <li>✓ 6-month and all-time comparisons</li>
-                        <li>✓ Up to one year of mood history and deeper context patterns</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary" style="color: white;" data-app-cta="premium">Explore Premium in the app</a>
                 </div>
             </div>
-            <p class="pricing-note">US prices shown. Subscriptions renew automatically until canceled. Confirm local pricing and billing terms in the app before subscribing.</p>
-        </div>
-    </section>
+        </section>
 
-    <!-- FAQ Section -->
-    <section class="faq" id="faq" aria-label="Frequently asked questions">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-
-            <div class="faq-grid">
-                <details class="faq-item"><summary>Is this just another budget app?</summary><p>No. ImpulseLog is built for the moment before a purchase. It helps you pause, log, plan, and learn from almost-buys instead of only reviewing transactions after the fact.</p></details>
-
-                <details class="faq-item"><summary>How does the mood tracking work?</summary><p>You can log mood, notes, category, and optional place context with resisted purchases or pending decisions. Free includes 14 days of mood history and one personalized Coach sample after 3 completed decisions. Premium adds up to one year of mood history, fresh weekly Coach reviews, longer-term comparisons, and deeper context patterns.</p></details>
-
-                <details class="faq-item"><summary>Is my financial data secure?</summary><p>We use encrypted connections, Firebase-managed infrastructure, and privacy-focused handling practices. We do not sell your data, and you can export or delete your data anytime.</p></details>
-
-                <details class="faq-item"><summary>What makes this different from Mint or YNAB?</summary><p>ImpulseLog is built for neurodivergent minds with quick logging, visual progress, wait timers, shopping lists, and dopamine-friendly gamification. It is focused on impulse spending, not full household budgeting.</p></details>
-
-                <details class="faq-item"><summary>Does ImpulseLog track my location all the time?</summary><p>No. Place context is optional and used when you choose to add a place to a save, purchase, or shopping list. It is designed to help you understand store patterns, not to run background tracking.</p></details>
-
-                <details class="faq-item"><summary>Can I try Coach before subscribing?</summary><p>Yes. After you record 3 completed decisions, you can use one personalized Coach sample with a practical next step and optional check-in. Premium adds fresh weekly reviews and longer-history patterns.</p></details>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Trust Section -->
-    <section class="trust">
-        <div class="container">
-            <h2 class="section-title">Your Privacy & Security Matter</h2>
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#3B82F6"/>
-                                    <stop offset="100%" stop-color="#1E40AF"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M12 2L3 7V12C3 16.55 6.84 20.74 9.91 21.79C11.12 22.24 12.88 22.24 14.09 21.79C17.16 20.74 21 16.55 21 12V7L12 2Z" fill="url(#shieldGradient)" stroke="#1E40AF" stroke-width="1" stroke-linejoin="round"/>
-                            <path d="M9 12L11 14L15 10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+        <!-- Coach Story -->
+        <section class="coach-section" id="coach" aria-labelledby="coach-title">
+            <div class="container">
+                <div class="coach-layout">
+                    <div class="coach-intro">
+                        <h2 id="coach-title">One useful next step.<br>Then see how it went.</h2>
+                        <p>Your Coach review turns recorded decisions into a single practical idea to try the next time an urge shows up.</p>
+                        <div class="coach-privacy-note">
+                            <strong>Minimized AI privacy:</strong> Coach uses rule-based pattern summaries—never item names, personal notes, exact dollar amounts, street addresses, or bank data. You can opt out or reset Coach anytime in Settings.
+                        </div>
+                        <a href="#pricing" class="btn btn-secondary">Compare Free and Premium</a>
                     </div>
-                    <h3>Encrypted by Default</h3>
-                    <p>We use encrypted connections and secure storage practices for your app data.</p>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="noAdsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#EF4444"/>
-                                    <stop offset="100%" stop-color="#DC2626"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="12" cy="12" r="8" fill="url(#noAdsGradient)" stroke="#DC2626" stroke-width="1"/>
-                            <path d="M15 9L9 15M9 9L15 15" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3>No Ads in the App</h3>
-                    <p>We make money from subscriptions, not your attention.</p>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="controlGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#10B981"/>
-                                    <stop offset="100%" stop-color="#059669"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" fill="url(#controlGradient)" stroke="#059669" stroke-width="1" stroke-linejoin="round"/>
-                            <path d="M8 12L10.5 14.5L16 9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3>Your Data, Your Control</h3>
-                    <p>Export or delete your data anytime.</p>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="bagGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#8B5CF6"/>
-                                    <stop offset="100%" stop-color="#6366F1"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M18 8C18 8 18 6 16 4C14.5 2.5 12.5 2 12 2C11.5 2 9.5 2.5 8 4C6 6 6 8 6 8H8C8 8 8 6.5 9.5 5C10.5 4 11.5 4 12 4C12.5 4 13.5 4 14.5 5C16 6.5 16 8 16 8H18Z" fill="#374151"/>
-                            <path d="M4 9H20L19 20H5L4 9Z" fill="url(#bagGradient)" stroke="#6366F1" stroke-width="1" stroke-linejoin="round"/>
-                            <path d="M10 13V17M14 13V17" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="12" cy="15" r="3" fill="none" stroke="#EF4444" stroke-width="2"/>
-                            <path d="M10 15L14 15M12 13L12 17" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3>Optional Place Context</h3>
-                    <p>Add places when they help you learn. We do not use background location tracking.</p>
+
+                    <ol class="coach-journey">
+                        <li>
+                            <h3>Try a review free</h3>
+                            <p>After 3 completed decisions, open Coach for one personalized sample. Bought and skipped purchases both count.</p>
+                        </li>
+                        <li>
+                            <h3>Choose one next step</h3>
+                            <p>Pick one small adjustment from your review to try. An optional reminder can help you come back without relying on working memory.</p>
+                        </li>
+                        <li>
+                            <h3>Tell Coach how it went</h3>
+                            <p>Check in after trying it. Premium adds fresh weekly Coach reviews and saved review history to revisit over time.</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <aside class="founder-note container" aria-label="About the founder">
-        <p><strong>Built by Brad Munn, founder and developer of ImpulseLog.</strong> A focused tool for the moment before a purchase, with room to log either outcome and learn at your own pace.</p>
-        <a href="/founder-story/">Meet the founder →</a>
-    <div class="launch-badges" aria-label="ImpulseLog launch recognition">
-                        <a class="launch-badge-link" href="https://www.producthunt.com/products/impulselog?embed=true&utm_source=badge-featured&utm_medium=badge&utm_source=badge-impulselog" target="_blank" rel="nofollow noopener noreferrer" aria-label="View ImpulseLog on Product Hunt">
-                            <img class="launch-badge-image product-hunt-badge-image" src="/assets/icons/product-hunt-featured.svg" alt="ImpulseLog on Product Hunt" width="250" height="54" />
-                        </a>
-                        <a class="launch-badge-link" href="https://startupbase.io/products/impulselog?utm_source=startupbase&utm_medium=badge&utm_campaign=featured-badge-light" target="_blank" rel="noopener noreferrer" aria-label="View ImpulseLog featured on StartupBase">
-                            <img class="launch-badge-image startupbase-badge-image" src="/assets/icons/startupbase-featured.svg" alt="Featured on StartupBase" width="206" height="55" />
-                        </a>
-                    </div>
-    </aside>
+        <!-- Privacy & Security -->
+        <section class="trust-section" id="privacy" aria-labelledby="privacy-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="privacy-title">Built for privacy, not your bank login</h2>
+                    <p class="section-subtitle">ImpulseLog helps you pause before checkout without touching your bank accounts, running ads, or tracking you in the background.</p>
+                </div>
 
-    <!-- Final CTA -->
-    <section class="final-cta" id="download">
-        <div class="container">
-            <div class="cta-card">
-<img class="cta-clay-art" src="/assets/images/clay-2026/timer.webp" alt="Sleeping clay moon holding a mint shopping bag beside a yellow clock" width="1200" height="1200" loading="lazy" decoding="async">
-                <h2>Your next almost-buy<br>starts with a pause.</h2>
-                <p>Start free and turn the next resisted impulse into visible progress.</p>
-
-                <div class="download-options">
-                    <div class="ios-download">
-                        <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-large" style="color: white;">
-                            <svg class="apple-icon" viewBox="0 0 24 24" fill="white">
-                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <span class="trust-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10h18"/>
+                                <path d="M5 10v7"/>
+                                <path d="M10 10v7"/>
+                                <path d="M14 10v7"/>
+                                <path d="M19 10v7"/>
+                                <path d="M3 20h18"/>
+                                <path d="M12 3l9 4H3l9-4z"/>
+                                <path d="M4 4l16 16"/>
                             </svg>
-                            Download on App Store
-                        </a>
-                        <p class="download-note">Designed for iPhone</p>
+                        </span>
+                        <h3>No Bank or Card Linking</h3>
+                        <p>Never connects to your bank and never stores card numbers. You choose what to log manually or through the iOS Share Sheet.</p>
                     </div>
 
-                    <div class="qr-download">
-                        <div class="qr-code" id="qr-code"></div>
-                        <p class="qr-note">Scan with your iPhone</p>
+                    <div class="trust-item">
+                        <span class="trust-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/>
+                                <path d="M9.2 12.2l1.9 1.9 3.9-4"/>
+                            </svg>
+                        </span>
+                        <h3>No Ads. Never Sold.</h3>
+                        <p>Funded by optional subscriptions, not your attention. Your spending habits and reflections are never sold to brokers or advertisers.</p>
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>
+                                <circle cx="12" cy="11" r="2.2"/>
+                            </svg>
+                        </span>
+                        <h3>Optional Place Context</h3>
+                        <p>Add a store only when it helps you notice patterns. ImpulseLog uses on-demand lookup and does not run background location tracking.</p>
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v12"/>
+                                <path d="M7.5 10.5L12 15l4.5-4.5"/>
+                                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                            </svg>
+                        </span>
+                        <h3>Your Data, Your Control</h3>
+                        <p>Protected with encrypted connections on Firebase-managed infrastructure. Use CSV/JSON data export or delete your account anytime inside the app.</p>
                     </div>
                 </div>
 
-                <!-- Logo -->
-
-
+                <div class="trust-policy-links">
+                    <a href="/privacy">Read the full Privacy Policy →</a>
+                    <a href="/terms">Read Terms of Service →</a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- Founder Trust Band -->
+        <section class="founder-section" aria-label="About the founder">
+            <div class="container">
+                <aside class="founder-band">
+                    <div class="founder-copy">
+                        <h2>Built independently by Brad Munn</h2>
+                        <p>Most budgeting apps only show you what happened last week. I built ImpulseLog for the ten seconds when a purchase feels both urgent and reasonable—with room to log either outcome honestly, zero shame loops, and no daily catch-up required.</p>
+                        <a class="founder-link" href="/founder-story/">Read why ImpulseLog exists →</a>
+                    </div>
+
+                    <ul class="founder-facts">
+                        <li>
+                            <strong>Operated by</strong>
+                            TheLocalLookoutLLC (independent US studio)
+                        </li>
+                        <li>
+                            <strong>Platform</strong>
+                            Native iPhone app (iOS 17+)
+                        </li>
+                        <li>
+                            <strong>Direct support</strong>
+                            <a href="mailto:support@impulselog.com">support@impulselog.com</a>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Optional Calculator -->
+        <section class="calculator-section" aria-label="Optional almost-buys illustration calculator">
+            <div class="container">
+                <details class="optional-calculator">
+                    <summary>What could your almost-buys add up to?</summary>
+                    <div class="calculator-body">
+                        <h2>See Your Potential Almost-Buys</h2>
+                        <p>Estimate the value of the almost-buys you could track over time. This is an illustration, not a savings guarantee.</p>
+
+                        <div class="calculator-grid">
+                            <div class="calc-inputs">
+                                <div class="input-group">
+                                    <label for="impulses-per-week">Impulses per week</label>
+                                    <input type="number" id="impulses-per-week" value="3" min="1" max="50">
+                                </div>
+                                <div class="input-group">
+                                    <label for="average-amount">Average amount</label>
+                                    <div class="input-with-prefix">
+                                        <span>$</span>
+                                        <input type="number" id="average-amount" value="25" min="1" max="1000">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="calc-results">
+                                <div class="result-item">
+                                    <span class="result-label">Monthly almost-buy value</span>
+                                    <span class="result-value" id="monthly-savings">$325</span>
+                                </div>
+                                <div class="result-item highlight">
+                                    <span class="result-label">Yearly almost-buy value</span>
+                                    <span class="result-value" id="yearly-savings">$3,900</span>
+                                </div>
+                            </div>
+
+                            <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary btn-large" data-app-cta="calculator">Start Tracking Almost-Buys Free</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing-section" id="pricing" aria-labelledby="pricing-title" itemscope itemtype="https://schema.org/OfferCatalog">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="pricing-title">Choose Your Plan</h2>
+                    <p class="section-subtitle">Start with the full core pause-and-log workflow for free. Upgrade only if you want weekly Coach reviews and longer history.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <p class="pricing-tagline">Everything you need to pause, log, and build momentum.</p>
+                        <div class="price-block">
+                            <div class="price-row">
+                                <span class="amount">$0</span>
+                                <span class="period">core tools forever</span>
+                            </div>
+                        </div>
+
+                        <ul class="features-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Saved, bought, and pending decision logging</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Impulse Rescue, wait timers, lists, and shopping sessions</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Goals, milestones, streaks, XP, and daily challenges</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>7-day and 4-week Insights plus 14-day mood history</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>One personalized Coach sample after 3 completed decisions</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Home Screen widgets, Share to Pause, offline logging &amp; CSV/JSON data export</span>
+                            </li>
+                        </ul>
+
+                        <div class="pricing-card-footer">
+                            <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-secondary" data-app-cta="free">Start free on App Store</a>
+                            <p class="pricing-reassurance">No credit card or bank login required</p>
+                        </div>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <h3>Premium</h3>
+                        <p class="pricing-tagline">The same Premium features with either billing option.</p>
+                        <div class="price-block">
+                            <div class="price-row">
+                                <span class="amount">$4.99</span>
+                                <span class="period">per month</span>
+                            </div>
+                            <span class="price-or">or</span>
+                            <div class="price-row">
+                                <span class="amount">$29.99</span>
+                                <span class="period">per year</span>
+                            </div>
+                            <div class="savings-badge">Save 50% with annual billing compared with twelve monthly payments</div>
+                        </div>
+
+                        <ul class="features-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Everything in Free</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Fresh weekly Coach reviews</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Saved review and check-in history</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Deeper Coach pattern reviews</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>6-month and all-time comparisons</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                                <span>Up to one year of mood history and deeper context patterns</span>
+                            </li>
+                        </ul>
+
+                        <div class="pricing-card-footer">
+                            <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary" data-app-cta="premium">Explore Premium in the app</a>
+                            <p class="pricing-reassurance">Billed by Apple · Cancel anytime in iPhone Settings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="pricing-note">US prices shown. Subscriptions renew automatically unless canceled at least 24 hours before renewal in iPhone Settings. Confirm local pricing and billing terms in the app before subscribing.</p>
+            </div>
+        </section>
+
+        <!-- FAQ (Single Centered Column) -->
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Straight answers before you download.</p>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Do I have to connect my bank account?</summary>
+                        <p>No. ImpulseLog never connects to your bank and does not store payment card details. You record resisted purchases, wait timers, and intentional buys manually or through the iOS Share Sheet in a few seconds.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Is this just another budget app?</summary>
+                        <p>No. ImpulseLog is built for the moment before a purchase. It helps you pause, log, plan, and learn from almost-buys instead of only reviewing transactions after the fact.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What makes this different from Mint or YNAB?</summary>
+                        <p>ImpulseLog is built for neurodivergent minds with quick logging, visual progress, wait timers, shopping lists, and dopamine-friendly gamification. It is focused on impulse spending, not full household budgeting.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Is my financial data secure?</summary>
+                        <p>Yes. We use encrypted connections, Firebase-managed infrastructure, and privacy-focused handling practices. We never sell your data, never run in-app ads, and you can export or delete your data anytime inside the app.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How does mood tracking work?</summary>
+                        <p>You can log mood, notes, category, and optional place context with resisted purchases or pending decisions. Free includes 14 days of mood history and one personalized Coach sample after 3 completed decisions. Premium adds up to one year of mood history, fresh weekly Coach reviews, longer-term comparisons, and deeper context patterns.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Does ImpulseLog track my location all the time?</summary>
+                        <p>No. Place context is optional and used only when you choose to add a store or place to a save, purchase, or shopping list. There is no background GPS tracking.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I try Coach before subscribing?</summary>
+                        <p>Yes. After you record 3 completed decisions, you unlock one personalized Coach sample with a practical next step and optional check-in for free. Premium adds fresh weekly reviews and longer-history patterns.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practical Guides -->
+        <section class="guides-section" id="guides" aria-labelledby="guides-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="guides-title">Start with a familiar situation</h2>
+                    <p class="section-subtitle">Choose a practical guide for the shopping moment you are in.</p>
+                </div>
+
+                <div class="guides-grid">
+                    <article class="guide-card">
+                        <div class="guide-art-frame">
+                            <img src="/assets/images/clay-2026/timer.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+                        </div>
+                        <h3>A late-night almost-buy</h3>
+                        <p>For the moment you are about to buy and want a calmer next step than checkout.</p>
+                        <a class="guide-link" href="/impulse-spending-app/">Read the late-night guide →</a>
+                    </article>
+
+                    <article class="guide-card">
+                        <div class="guide-art-frame">
+                            <img src="/assets/images/clay-2026/adhd.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+                        </div>
+                        <h3>A shopping trip with a plan</h3>
+                        <p>For people who need momentum, reminders, and visual progress more than spreadsheet discipline.</p>
+                        <a class="guide-link" href="/adhd-spending-tracker/">Read the ADHD tracker guide →</a>
+                    </article>
+
+                    <article class="guide-card">
+                        <div class="guide-art-frame">
+                            <img src="/assets/images/clay-2026/pause.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+                        </div>
+                        <h3>A sale that feels urgent</h3>
+                        <p>For purchases that need a little space before they become transactions.</p>
+                        <a class="guide-link" href="/shopping-wait-timer/">Read the wait-timer guide →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing CTA -->
+        <section class="final-cta" id="download" aria-labelledby="download-title">
+            <div class="container">
+                <div class="cta-inner">
+                    <img class="cta-clay-art" src="/assets/images/clay-2026/timer.webp" alt="Sleeping lavender clay moon holding a mint shopping bag beside a yellow clock" width="1200" height="1200" loading="lazy" decoding="async">
+                    <h2 id="download-title">Your next almost-buy<br>starts with a pause.</h2>
+                    <p class="cta-lead">Start free on iPhone—no bank login, no credit card, and no daily catch-up required.</p>
+
+                    <div class="download-options">
+                        <div class="ios-download">
+                            <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-inverse btn-large" data-app-cta="final_cta">
+                                <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                                </svg>
+                                Download Free on App Store
+                            </a>
+                            <p class="download-note">Designed for iPhone · iOS 17+</p>
+                        </div>
+
+                        <div class="qr-download">
+                            <div class="qr-code" id="qr-code">
+                                <img src="/assets/icons/app-store-qr.svg" alt="Scan to download ImpulseLog on the App Store" width="112" height="112">
+                            </div>
+                            <p class="qr-note">Scan with your iPhone</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -804,30 +932,19 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <div class="logo">
-                        <span class="logo-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#8B5CF6"/>
-                                        <stop offset="100%" stop-color="#3B82F6"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M12 2C13.1 2 14 2.9 14 4V5H16C17.1 5 18 5.9 18 7V19C18 20.1 17.1 21 16 21H8C6.9 21 6 20.1 6 19V7C6 5.9 6.9 5 8 5H10V4C10 2.9 10.9 2 12 2ZM12 4V5H12V4ZM8 7V19H16V7H8ZM9 9H15V11H9V9ZM9 12H15V14H9V12Z" fill="url(#footerLogoGradient)"/>
-                                <circle cx="12" cy="16" r="1.5" fill="#F59E0B"/>
-                            </svg>
-                        </span>
+                    <a class="logo" href="#top-hero">
+                        <img class="logo-icon" src="/assets/images/impulselog-app-icon.png" alt="" width="42" height="42">
                         <span class="logo-text">ImpulseLog</span>
-                    </div>
-                    <p>Building better spending habits, one impulse at a time.</p>
+                    </a>
+                    <p>Building calmer spending habits, one pause at a time. No bank linking, no ads, and no shame loops.</p>
                 </div>
 
                 <div class="footer-links">
                     <div class="link-group">
                         <h3>Product</h3>
-                        <a href="#features">Features</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#screens">App Screens</a>
                         <a href="#pricing">Pricing</a>
-                        <a href="#download">Download</a>
                         <a href="/impulse-spending-app/">Impulse Spending App</a>
                         <a href="/adhd-spending-tracker/">ADHD Spending Tracker</a>
                         <a href="/shopping-wait-timer/">Shopping Wait Timer</a>
@@ -850,19 +967,13 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 ImpulseLog. All rights reserved.</p>
+                <p>&copy; 2026 ImpulseLog · Operated by TheLocalLookoutLLC. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Download Button (appears on scroll) -->
-    <div class="floating-cta" id="floating-cta">
-        <a href="https://apps.apple.com/us/app/impulse-log-adhd-finances/id6747727094" class="btn btn-primary" style="color: white;">
-            Download App
-        </a>
-    </div>
-
     <!-- Scripts -->
     <script src="script.js"></script>
+    <script src="/assets/js/homepage.js?v=20261217.1"></script>
 </body>
 </html>
